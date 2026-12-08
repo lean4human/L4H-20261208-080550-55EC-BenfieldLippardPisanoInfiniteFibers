@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "F_0=0,\\qquad F_1=1,\\qquad F_{k+2}=aF_{k+1}+bF_k\\quad(k\\ge 0).",
+      "id": "integer-recurrence",
+      "lean_fragment": "def BenfieldLippard.fib (a b : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => a * fib a b (n + 1) + b * fib a b n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer \\(m>1\\), let \\(p\\) be the least positive shift for which some index \\(s\\ge 0\\) satisfies \\(F_{k+p}\\equiv F_k\\pmod m\\) for all \\(k\\ge s\\).",
+      "id": "least-eventual-period",
+      "lean_fragment": "def BenfieldLippard.TailPeriod (a b : ℤ) (m s p : ℕ) : Prop :=\n  ∀ n : ℕ, s ≤ n → (fib a b (n + p) : ZMod m) = (fib a b n : ZMod m)\n\n/-- The smallest positive shift admitting a periodic tail. -/\ndef BenfieldLippard.LeastPeriod (a b : ℤ) (m p : ℕ) : Prop :=\n  0 < p ∧ (∃ s : ℕ, TailPeriod a b m s p) ∧\n    ∀ q : ℕ, 0 < q → (∃ t : ℕ, TailPeriod a b m t q) → p ≤ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\omega_{(a,b)}(m)=\\#\\{k\\in\\mathbb{Z}:s\\le k<s+p,\\ F_k\\equiv 0\\pmod m\\}.",
+      "id": "zeros-in-one-block",
+      "lean_fragment": "def BenfieldLippard.zeroCount (a b : ℤ) (m s p : ℕ) : ℕ :=\n  ((Finset.Ico s (s + p)).filter fun n => (fib a b n : ZMod m) = 0).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any pair of integers \\((a,b)\\) that falls under the printed case (vi) of Conjecture 5.3.",
+      "id": "printed-eligible-pairs",
+      "lean_fragment": "def BenfieldLippard.Excluded (a b : ℤ) : Prop :=\n  (a, b) ∈ ({(0, 1), (1, 0), (-1, -1), (-2, -1), (2, -1)} : Finset (ℤ × ℤ)) ∨\n    (a, b) ∈ ({(-1, 0), (1, -1), (0, -1)} : Finset (ℤ × ℤ)) ∨\n    (b = 1 ∧ a ≠ 0) ∨\n    (b = -1 ∧ a ∉ ({-2, -1, 0, 1, 2} : Finset ℤ)) ∨\n    (b ≠ 1 ∧ b ≠ -1 ∧ |a| - |b| = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every natural number \\(n\\), are there infinitely many integers \\(m>1\\) with \\(\\omega_{(a,b)}(m)=n\\)?",
+      "id": "infinite-fiber-at-every-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, ¬ BenfieldLippard.Excluded a b → ∀ n : ℕ,\n    Set.Infinite {m : ℕ | 1 < m ∧\n      ∃ s p : ℕ, BenfieldLippard.LeastPeriod a b m p ∧\n        BenfieldLippard.TailPeriod a b m s p ∧ BenfieldLippard.zeroCount a b m s p = n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-09d5fe020e7687c7fb3c490d9495352c775384d4",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 5.4 predicts infinitely many moduli for every prescribed count, including zero under the convention of Section 5. The Lean target expresses this condition for the shortest repeating tail.",
+      "credit": "Brennan Benfield and Oliver Lippard posed the conjecture in arXiv v1 in 2024. The frozen source cites v2 from 2025. TrureTuring contributor Loning formalized the all-moduli bound at (3,4), which yields the disproof through the Lean4Human adapter.",
+      "motivation": "For each fixed binary recurrence in the remaining parameter class, the authors ask how often exact Pisano zero counts occur as the modulus varies.",
+      "statement": "Fix any pair of integers \\((a,b)\\) that falls under the printed case (vi) of Conjecture 5.3. Define the \\((a,b)\\)-Fibonacci sequence by\n\\[\nF_0=0,\\qquad F_1=1,\\qquad F_{k+2}=aF_{k+1}+bF_k\\quad(k\\ge 0).\n\\]\n\nFor each integer \\(m>1\\), let \\(p\\) be the least positive shift for which some index \\(s\\ge 0\\) satisfies \\(F_{k+p}\\equiv F_k\\pmod m\\) for all \\(k\\ge s\\). The zero count in a block of length \\(p\\) at any such start is\n\\[\n\\omega_{(a,b)}(m)=\\#\\{k\\in\\mathbb{Z}:s\\le k<s+p,\\ F_k\\equiv 0\\pmod m\\}.\n\\]\nThis count is independent of the valid start and equals zero when the block has no zero residues.\n\nFor every natural number \\(n\\), are there infinitely many integers \\(m>1\\) with \\(\\omega_{(a,b)}(m)=n\\)?",
+      "title": "Benfield–Lippard Conjecture 5.4 on Infinite Fibers of Pisano Zero Counts"
+    },
+    "zh": {
+      "contribution": "猜想 5.4 断言每个指定的计数都对应无穷多个模数。Lean 目标采用最短周期尾块，并按原文约定允许零计数。",
+      "credit": "Brennan Benfield 与 Oliver Lippard 在 2024 年的 arXiv 初版提出此猜想，冻结稿引用 2025 年修订版。TrureTuring 的 Loning 形式化了参数 (3,4) 对所有模数的一致上界，Lean4Human 适配器由此得到否证。",
+      "motivation": "作者关心固定一组二阶递推系数后，改变模数时，皮萨诺周期中的指定零项计数能够出现多少次。",
+      "statement": "任取一个落入印刷版猜想 5.3(vi) 的整数对 \\((a,b)\\) 并固定它。定义 \\((a,b)\\)-斐波那契数列\n\\[\nF_0=0,\\qquad F_1=1,\\qquad F_{k+2}=aF_{k+1}+bF_k\\quad(k\\ge 0).\n\\]\n\n对每个整数 \\(m>1\\)，令 \\(p\\) 为可使某个下标 \\(s\\ge 0\\) 满足下述条件的最小正平移量。对所有 \\(k\\ge s\\)，都有 \\(F_{k+p}\\equiv F_k\\pmod m\\)。从任一这样起点开始、长度为 \\(p\\) 的区间内，零余项计数为\n\\[\n\\omega_{(a,b)}(m)=\\#\\{k\\in\\mathbb{Z}:s\\le k<s+p,\\ F_k\\equiv 0\\pmod m\\}.\n\\]\n该计数与有效起点无关。区间内没有零余项时，计数为零。\n\n对每个自然数 \\(n\\)，是否都有无穷多个整数 \\(m>1\\) 满足 \\(\\omega_{(a,b)}(m)=n\\)？",
+      "title": "Benfield–Lippard 猜想 5.4：皮萨诺周期中每个零项计数由无穷多个模数取得"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-080550-55EC-BenfieldLippardPisanoInfiniteFibers",
+  "review_scope": {
+    "boundary_cases": "The count may be zero and a periodic tail may start after zero. The m=2 split in cases (i) and (ii) is accounted for across all permitted moduli.",
+    "correspondence": {
+      "conclusion": "For every natural count n at the fixed pair, the set of moduli with period zero count n is infinite.",
+      "correspondence": "The definition uses a valid least-period block to witness the order for each modulus. Two consecutive residues give a finite state, and block rotation yields the same count at every valid start.",
+      "definitions": "Integer recurrence with initial values zero and one, modulo m on its least repeating tail, counting zero residues within one period.",
+      "hypotheses": "Integer coefficients in the printed residual class (vi), moduli greater than one, and positive least tail period at a valid start.",
+      "reviewer": "site-review-1ICZYl0xCA6qfIq1NzQmDOTUTR-Inz-1UQx0H3XypQI",
+      "scope": "Full Conjecture 5.4 for the printed case split. Conjecture 5.3(vi) asserts unbounded range and is a separate catalog entry.",
+      "source_statement": "Brennan Benfield and Oliver Lippard, arXiv:2407.20048v2, Section 5, printed page 15, Conjecture 5.4 and the case split in 5.3."
+    },
+    "dependencies": "arXiv v2 Section 1 defines shortest period and order. Section 5 supplies the recurrence, zero-free convention, parameter class, and conjecture. Lean uses Mathlib finite sets, finite intervals, and ZMod.",
+    "domains": "Coefficients are integers. The modulus, recurrence indices, shifts, starts, and counts are natural numbers with the specified positivity restrictions.",
+    "nonvacuity": "Finite-state iteration gives an eventual period for every permitted modulus, and (3,4) is an explicit admissible pair.",
+    "preparer": "site-publication-09d5fe020e7687c7fb3c490d9495352c775384d4",
+    "reviewer": "site-review-1ICZYl0xCA6qfIq1NzQmDOTUTR-Inz-1UQx0H3XypQI",
+    "source_sha256": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17",
+    "target_digest": "76daa89ae5307f8083621317934f0b4e1f8a8452ee9064e7354477c7a9aba701"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "arXiv:2407.20048v2, §5, p. 15, Conjecture 5.4.",
+    "path": "README.md",
+    "prior_credit": "Brennan Benfield and Oliver Lippard posed Conjecture 5.4 and reported the (3,4) observations for m < 20000 in §5. Loning's TrureTuring formalization proves the uniform bound of two at (3,4) for all m > 1. The Lean4Human adapter derives the full refutation of Conjecture 5.4 from the cited upstream result.",
+    "revision": "09d5fe020e7687c7fb3c490d9495352c775384d4",
+    "sha256": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17"
+  },
+  "source_digest": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17",
+  "sources": {
+    "README.md": {
+      "sha256": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Finite.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.Order.Interval.Finset.Nat\n\n/-- The integer `(a, b)`-Fibonacci sequence with initial values `0` and `1`. -/\ndef BenfieldLippard.fib (a b : ℤ) : ℕ → ℤ\n  | 0 => 0\n  | 1 => 1\n  | n + 2 => a * fib a b (n + 1) + b * fib a b n\n\n/-- The shift `p` preserves the residues at all indices from `s` onward. -/\ndef BenfieldLippard.TailPeriod (a b : ℤ) (m s p : ℕ) : Prop :=\n  ∀ n : ℕ, s ≤ n → (fib a b (n + p) : ZMod m) = (fib a b n : ZMod m)\n\n/-- The smallest positive shift admitting a periodic tail. -/\ndef BenfieldLippard.LeastPeriod (a b : ℤ) (m p : ℕ) : Prop :=\n  0 < p ∧ (∃ s : ℕ, TailPeriod a b m s p) ∧\n    ∀ q : ℕ, 0 < q → (∃ t : ℕ, TailPeriod a b m t q) → p ≤ q\n\n/-- Count zero residues in a block of length `p` starting at `s`. -/\ndef BenfieldLippard.zeroCount (a b : ℤ) (m s p : ℕ) : ℕ :=\n  ((Finset.Ico s (s + p)).filter fun n => (fib a b n : ZMod m) = 0).card\n\n/-- The exclusions in (i)–(v). The three pairs split between (i) and (ii) are\nexcluded for every modulus greater than one. -/\ndef BenfieldLippard.Excluded (a b : ℤ) : Prop :=\n  (a, b) ∈ ({(0, 1), (1, 0), (-1, -1), (-2, -1), (2, -1)} : Finset (ℤ × ℤ)) ∨\n    (a, b) ∈ ({(-1, 0), (1, -1), (0, -1)} : Finset (ℤ × ℤ)) ∨\n    (b = 1 ∧ a ≠ 0) ∨\n    (b = -1 ∧ a ∉ ({-2, -1, 0, 1, 2} : Finset ℤ)) ∨\n    (b ≠ 1 ∧ b ≠ -1 ∧ |a| - |b| = 1)\n\n/-- Benfield–Lippard Conjecture 5.4, arXiv:2407.20048v2, p. 15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, ¬ BenfieldLippard.Excluded a b → ∀ n : ℕ,\n    Set.Infinite {m : ℕ | 1 < m ∧\n      ∃ s p : ℕ, BenfieldLippard.LeastPeriod a b m p ∧\n        BenfieldLippard.TailPeriod a b m s p ∧ BenfieldLippard.zeroCount a b m s p = n}\n",
+    "state": "preparing",
+    "target_digest": "76daa89ae5307f8083621317934f0b4e1f8a8452ee9064e7354477c7a9aba701"
+  },
+  "target_id": "proposition"
+}
