@@ -24,6 +24,30 @@
           "value": "这个猜想考察固定递推后，每个指定的零项计数是否都能由无穷多个模数取得。对 (3,4)，一致上界 2 排除了所有模数下取得计数 3 的可能。"
         }
       },
+      "review": {
+        "boundary_cases": "The count may be zero and a periodic tail may start after zero. The m=2 split in cases (i) and (ii) is accounted for across all permitted moduli.",
+        "correspondence": {
+          "conclusion": "For every natural count n at the fixed pair, the set of moduli with period zero count n is infinite.",
+          "correspondence": "The definition uses a valid least-period block to witness the order for each modulus. Two consecutive residues give a finite state, and block rotation yields the same count at every valid start.",
+          "definitions": "Integer recurrence with initial values zero and one, modulo m on its least repeating tail, counting zero residues within one period.",
+          "hypotheses": "Integer coefficients in the printed residual class (vi), moduli greater than one, and positive least tail period at a valid start.",
+          "reviewer": "site-review-1ICZYl0xCA6qfIq1NzQmDOTUTR-Inz-1UQx0H3XypQI",
+          "scope": "Full Conjecture 5.4 for the printed case split. Conjecture 5.3(vi) asserts unbounded range and is a separate catalog entry.",
+          "source_statement": "Brennan Benfield and Oliver Lippard, arXiv:2407.20048v2, Section 5, printed page 15, Conjecture 5.4 and the case split in 5.3."
+        },
+        "dependencies": "arXiv v2 Section 1 defines shortest period and order. Section 5 supplies the recurrence, zero-free convention, parameter class, and conjecture. Lean uses Mathlib finite sets, finite intervals, and ZMod.",
+        "domains": "Coefficients are integers. The modulus, recurrence indices, shifts, starts, and counts are natural numbers with the specified positivity restrictions.",
+        "evidence": {
+          "audit_sha256": "0cd3b13b1acc66ea2ff51070bdc8c00b7cd96e3ae0445be4db72cce242908451",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b7f19a7c695f6508609529f017d8b34898991c6788ae0dee54a87436046f5298"
+        },
+        "nonvacuity": "Finite-state iteration gives an eventual period for every permitted modulus, and (3,4) is an explicit admissible pair.",
+        "preparer": "site-publication-09d5fe020e7687c7fb3c490d9495352c775384d4",
+        "reviewer": "site-review-1ICZYl0xCA6qfIq1NzQmDOTUTR-Inz-1UQx0H3XypQI",
+        "source_sha256": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17",
+        "target_digest": "76daa89ae5307f8083621317934f0b4e1f8a8452ee9064e7354477c7a9aba701"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "09d5fe020e7687c7fb3c490d9495352c775384d4",
         "sha256": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "76daa89ae5307f8083621317934f0b4e1f8a8452ee9064e7354477c7a9aba701"
     }
   }
