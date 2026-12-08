@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The two initial equations cover indices zero and one. No term at a negative index is needed.",
+      "clause": "integer-recurrence",
+      "conclusion": "The recurrence defining the terms agrees with the displayed recurrence in the frozen manuscript.",
+      "definitions": "The three recursive equations specify F_0, F_1, and F_(k+2) over the integers.",
+      "dependencies": "Section 5 on printed page 14 supplies the initial conditions and the general binary recurrence.",
+      "hypotheses": "Both coefficients are arbitrary integers at this definition, so negative coefficients and zero coefficients are included.",
+      "nonvacuity": "The recursion determines all terms for each pair of coefficients, including the admissible pair (3,4).",
+      "quantifiers": "The integer coefficients are held fixed while the recurrence is evaluated at every natural index, starting at zero.",
+      "scope_and_credit": "Brennan Benfield and Oliver Lippard use the (a,b)-Fibonacci sequence in Conjecture 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure periodicity allows start zero. A noninvertible transition may require a positive start, and period one is allowed.",
+      "clause": "least-eventual-period",
+      "conclusion": "The witness is a valid block of the shortest repeating tail even when the recurrence has a transient prefix.",
+      "definitions": "Congruence of integer terms modulo m is equality of their casts in ZMod m. The least shift is a positive natural number.",
+      "dependencies": "Section 1 on printed page 1 supplies the shortest-period convention. Section 5 on page 15 expressly uses eventual periodicity.",
+      "hypotheses": "The target restricts the modulus to m > 1 and requires both LeastPeriod and TailPeriod at the witness start.",
+      "nonvacuity": "The m squared possible pairs of consecutive residues and the deterministic transition ensure a repeated state and a positive tail shift.",
+      "quantifiers": "TailPeriod compares all terms from the chosen start onward. LeastPeriod minimizes over all positive shifts admitting any valid start.",
+      "scope_and_credit": "This spells out how the authors count a period for general binary recurrences, including moduli with a transient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval excludes its right endpoint, all its integer indices are nonnegative, and the empty filter contributes zero.",
+      "clause": "zeros-in-one-block",
+      "conclusion": "The cardinality is the order omega in the manuscript. The count is unchanged by shifting to another valid start.",
+      "definitions": "Finset.Ico s (s+p) is the p-term block, and the filtered cardinality is the number of zero residues.",
+      "dependencies": "Section 1 defines order via zeros in a shortest period. Section 5 explicitly assigns order zero to a zero-free periodic tail.",
+      "hypotheses": "The target associates the count with a least eventual period and an actual start of periodicity for that period.",
+      "nonvacuity": "For each modulus a shortest period exists. The intervals at valid starts have the same cyclic residue pattern up to rotation.",
+      "quantifiers": "Every index in the half-open block beginning at the valid start is tested once for congruence to zero.",
+      "scope_and_credit": "The zero convention is the authors’ explicit convention in the same paragraph as the observations at (3,4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the three split pairs, m=2 is covered by (i) and m>2 by (ii). At (3,4), the signed difference is minus one.",
+      "clause": "printed-eligible-pairs",
+      "conclusion": "The parameter complement is exactly the class referenced by 5.4. It imposes no bound or additional coprimality condition on the modulus.",
+      "definitions": "Excluded lists the five disjuncts excluded by printed cases (i) through (v). Its negation is the residual case (vi).",
+      "dependencies": "Cases (i) through (vi) of printed Conjecture 5.3 on page 15 determine admissibility for 5.4.",
+      "hypotheses": "The two conditions on m for the second set of pairs cover all m > 1. In (v) the absolute values are taken separately before the integer subtraction.",
+      "nonvacuity": "The pair (3,4) is absent from both finite lists, has b=4, and does not satisfy the signed-difference condition.",
+      "quantifiers": "The target chooses every pair of integer coefficients satisfying the fixed parameter condition.",
+      "scope_and_credit": "The target follows the authors’ printed clauses in arXiv v2, which match the v1 clauses relevant to 5.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural count zero is included. Even if one includes modulus one in the printed phrase positive integers, omitting one element preserves infinitude.",
+      "clause": "infinite-fiber-at-every-count",
+      "conclusion": "The asserted proposition is the exact-count infinitude from Conjecture 5.4, and the same proposition supports an independent Lean disproof.",
+      "definitions": "Set.Infinite applies to the set of moduli itself. Each member has a valid shortest-period block with zero count exactly n.",
+      "dependencies": "Conjecture 5.4 is the final conjecture in Section 5 of the v2 paper. Its premise uses the printed case (vi) of 5.3.",
+      "hypotheses": "A member is a natural m with 1 < m. The period and valid start are required by the predicate inside the set comprehension.",
+      "nonvacuity": "Admissible pairs exist and the count is defined at every permitted modulus. The existence and multiplicity of each prescribed count are the conjecture.",
+      "quantifiers": "First fix any eligible pair. For every natural n, require an infinite set of distinct moduli, with period witnesses allowed to depend on the modulus.",
+      "scope_and_credit": "Benfield and Lippard pose the conjecture in v1 and v2. Loning formalized the all-moduli bound used by the Lean4Human adapter to refute it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b7f19a7c695f6508609529f017d8b34898991c6788ae0dee54a87436046f5298",
+  "repository": "lean4human/L4H-20261208-080550-55EC-BenfieldLippardPisanoInfiniteFibers",
+  "reviewer_operation": "site-review-1ICZYl0xCA6qfIq1NzQmDOTUTR-Inz-1UQx0H3XypQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, published Chinese translation and Lean target agree with Conjecture 5.4 on printed page 15 of v2. The recursive equations match Section 5, and the shortest tail period and zero count follow Sections 1 and 5. The split cases (i) and (ii) cover the same three pairs across all m > 1. All further exclusions are exactly the printed equations, including the signed integer difference in (v). At a fixed pair and count, the target requests infinitely many moduli with equality of the count; each modulus is counted once regardless of the choice of valid start. Removing modulus one leaves infinitude unchanged. The adjoining 5.3(vi) asks for unbounded range, so its conclusion differs. The separate TrureTuring disproof uses the latter consequence of 5.4 and does not alter the original statement.",
+  "source_digest": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17",
+  "target_id": "proposition"
+}
