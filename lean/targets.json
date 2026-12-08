@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-080550-55EC-BenfieldLippardPisanoInfiniteFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix any pair of integers \\((a,b)\\) that falls under the printed case (vi) of Conjecture 5.3. Define the \\((a,b)\\)-Fibonacci sequence by\n\\[\nF_0=0,\\qquad F_1=1,\\qquad F_{k+2}=aF_{k+1}+bF_k\\quad(k\\ge 0).\n\\]\n\nFor each integer \\(m>1\\), let \\(p\\) be the least positive shift for which some index \\(s\\ge 0\\) satisfies \\(F_{k+p}\\equiv F_k\\pmod m\\) for all \\(k\\ge s\\). The zero count in a block of length \\(p\\) at any such start is\n\\[\n\\omega_{(a,b)}(m)=\\#\\{k\\in\\mathbb{Z}:s\\le k<s+p,\\ F_k\\equiv 0\\pmod m\\}.\n\\]\nThis count is independent of the valid start and equals zero when the block has no zero residues.\n\nFor every natural number \\(n\\), are there infinitely many integers \\(m>1\\) with \\(\\omega_{(a,b)}(m)=n\\)?",
+          "title": "Benfield–Lippard Conjecture 5.4 on Infinite Fibers of Pisano Zero Counts",
+          "value": "For a fixed recurrence, this conjecture asks whether every prescribed count occurs at infinitely many moduli. At (3,4), the uniform upper bound of two excludes the count 3 across all moduli."
+        },
+        "zh": {
+          "statement": "任取一个落入印刷版猜想 5.3(vi) 的整数对 \\((a,b)\\) 并固定它。定义 \\((a,b)\\)-斐波那契数列\n\\[\nF_0=0,\\qquad F_1=1,\\qquad F_{k+2}=aF_{k+1}+bF_k\\quad(k\\ge 0).\n\\]\n\n对每个整数 \\(m>1\\)，令 \\(p\\) 为可使某个下标 \\(s\\ge 0\\) 满足下述条件的最小正平移量。对所有 \\(k\\ge s\\)，都有 \\(F_{k+p}\\equiv F_k\\pmod m\\)。从任一这样起点开始、长度为 \\(p\\) 的区间内，零余项计数为\n\\[\n\\omega_{(a,b)}(m)=\\#\\{k\\in\\mathbb{Z}:s\\le k<s+p,\\ F_k\\equiv 0\\pmod m\\}.\n\\]\n该计数与有效起点无关。区间内没有零余项时，计数为零。\n\n对每个自然数 \\(n\\)，是否都有无穷多个整数 \\(m>1\\) 满足 \\(\\omega_{(a,b)}(m)=n\\)？",
+          "title": "Benfield–Lippard 猜想 5.4：皮萨诺周期中每个零项计数由无穷多个模数取得",
+          "value": "这个猜想考察固定递推后，每个指定的零项计数是否都能由无穷多个模数取得。对 (3,4)，一致上界 2 排除了所有模数下取得计数 3 的可能。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "arXiv:2407.20048v2, §5, p. 15, Conjecture 5.4.",
+        "path": "README.md",
+        "prior_credit": "Brennan Benfield and Oliver Lippard posed Conjecture 5.4 and reported the (3,4) observations for m < 20000 in §5. Loning's TrureTuring formalization proves the uniform bound of two at (3,4) for all m > 1. The Lean4Human adapter derives the full refutation of Conjecture 5.4 from the cited upstream result.",
+        "revision": "09d5fe020e7687c7fb3c490d9495352c775384d4",
+        "sha256": "6c685e9ecaad26be7a31e133658c81f6651de57ef45128a3379a32876b0fbe17"
+      },
+      "state": "preparing",
+      "target_digest": "76daa89ae5307f8083621317934f0b4e1f8a8452ee9064e7354477c7a9aba701"
+    }
+  }
 }
